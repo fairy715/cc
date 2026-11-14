@@ -12,6 +12,7 @@
   canvas#c { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
   .hide { display: none !important; }
   .panel { background: rgba(20, 24, 32, .82); border: 3px solid #000; border-radius: 10px; box-shadow: 0 4px 0 #000; }
+  #hud .panel { background: rgba(14, 18, 26, .62); border: 1px solid rgba(255, 255, 255, .16); box-shadow: none; backdrop-filter: blur(6px); }
 
   /* 主選單 */
   #menu { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; overflow: auto;
@@ -36,7 +37,7 @@
   /* HUD */
   #hud { position: fixed; inset: 0; pointer-events: none; font-weight: 800; text-shadow: 0 2px 0 #000; }
   #top { position: absolute; top: 10px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 0; }
-  #top div { padding: 6px 16px; font-size: 22px; border: 3px solid #000; min-width: 70px; text-align: center; }
+  #top div { padding: 6px 16px; font-size: 22px; border: 1px solid rgba(255, 255, 255, .2); min-width: 70px; text-align: center; }
   #sT { background: var(--t); border-radius: 8px 0 0 8px; } #sD { background: var(--d); border-radius: 0 8px 8px 0; }
   #top small { font-size: 11px; display: block; opacity: .9; }
   #timer { background: var(--ink); min-width: 96px !important; border-left: 0 !important; border-right: 0 !important; }
@@ -46,7 +47,7 @@
   .stat { padding: 8px 14px; font-size: 30px; min-width: 110px; }
   .stat small { font-size: 12px; display: block; opacity: .8; }
   #ammo { font-size: 34px; } #wname { font-size: 14px; opacity: .9; } #money { color: #7dff8a; font-size: 20px; margin-bottom: 6px; }
-  #mini { position: absolute; left: 12px; top: 12px; border: 3px solid #000; border-radius: 8px; background: rgba(0,0,0,.5); }
+  #mini { position: absolute; left: 12px; top: 12px; border: 1px solid rgba(255,255,255,.25); border-radius: 10px; background: rgba(14,18,26,.6); }
   #feed { position: absolute; right: 12px; top: 12px; text-align: right; font-size: 14px; }
   #feed div { margin-bottom: 4px; padding: 3px 8px; background: rgba(0,0,0,.55); border-radius: 5px; display: inline-block; clear: both; float: right; }
   .ct { color: #ff8a66; } .cd { color: #7db4ff; }
@@ -57,13 +58,13 @@
   #cross.hit i { background: #ff3b30; }
   #msg { position: absolute; top: 22%; left: 0; right: 0; text-align: center; font-size: 34px; letter-spacing: 3px; }
   #sub { position: absolute; top: 64%; left: 0; right: 0; text-align: center; font-size: 17px; }
-  #prog { position: absolute; top: 70%; left: 50%; width: 260px; height: 16px; margin-left: -130px; border: 3px solid #000; border-radius: 6px; background: #222; }
+  #prog { position: absolute; top: 70%; left: 50%; width: 260px; height: 14px; margin-left: -130px; border: 1px solid rgba(255,255,255,.3); overflow: hidden; border-radius: 6px; background: #222; }
   #prog i { display: block; height: 100%; background: var(--gold); width: 0; }
   #hurt { position: absolute; inset: 0; box-shadow: inset 0 0 160px 40px rgba(255, 0, 0, .75); opacity: 0; }
   #scope { position: absolute; inset: 0; background:
     linear-gradient(#000, #000) center/100% 2px no-repeat, linear-gradient(#000, #000) center/2px 100% no-repeat,
     radial-gradient(circle at center, transparent 0, transparent 34vh, #000 34.4vh); }
-  #buy { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); padding: 18px 24px; width: 360px; font-size: 17px; }
+  #buy { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); padding: 18px 24px; width: 360px; font-size: 16px; }
   #buy h3 { margin: 0 0 10px; color: var(--gold); } #buy p { margin: 7px 0; display: flex; justify-content: space-between; }
   #buy .no { opacity: .4; }
   #pause, #over { position: fixed; inset: 0; background: rgba(0, 0, 0, .6); display: flex; align-items: center; justify-content: center;
@@ -108,7 +109,7 @@
     <h2>操作</h2>
     <div class="keys">
       <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 移動　<kbd>空白</kbd> 跳　<kbd>C</kbd> 蹲　<kbd>Shift</kbd> 靜步　滑鼠左鍵 射擊　右鍵 開鏡（狙擊槍）<br>
-      <kbd>R</kbd> 換彈　<kbd>1</kbd> 主武器 <kbd>2</kbd> 手槍 <kbd>3</kbd> 小刀　<kbd>B</kbd> 購買（回合開始 20 秒內）　按住 <kbd>E</kbd> 安裝／拆除炸彈
+      <kbd>R</kbd> 換彈　<kbd>1</kbd> 主武器 <kbd>2</kbd> 手槍 <kbd>3</kbd> 小刀 <kbd>4</kbd> 手榴彈　<kbd>B</kbd> 購買（回合開始 20 秒內）　按住 <kbd>E</kbd> 安裝／拆除炸彈
     </div>
     <button id="start">開始遊戲</button>
   </div>

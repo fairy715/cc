@@ -35,11 +35,11 @@ function build(def) {
 }
 
 const sandtown = {
-  id: 'sandtown', name: '沙城', desc: '三路進攻的沙漠小鎮，左側有隧道', W: 44, H: 36,
+  id: 'sandtown', name: '沙城', desc: '三路進攻的沙漠小鎮，左側有加蓋的隧道', W: 44, H: 36,
   theme: {
-    sky: 0x9fd3ff, fog: 0xe9d9b0, ground: 0xe3c98f, sun: 0xfff1d0,
-    walls: [0xe8cf9a, 0xdcc089, 0xf0d9a8, 0xd4b47a], crate: 0xc08a45,
-    containers: [0xb5713a, 0xa0622f, 0xc98c4e],
+    style: 'town', skyTop: 0x2f7fd6, sky: 0x8cc4ee, fog: 0xf0dfba, ground: 0xffffff, sun: 0xffe2b0, hemi: [0xe6efff, 0xd9b77a],
+    walls: [0xeacb8c, 0xf1dcb0, 0xdea27a, 0xe8c27a, 0xe9d3a5], low: 0xd9c49a,
+    shutters: [0x2f8f86, 0xb5482e, 0x2f6fae, 0x3d7a3a], awnings: [0xd9482b, 0x2f8f86, 0xd9a13f],
   },
   ops: [
     ['T', 18, 30, 26, 34], ['D', 18, 2, 26, 5],
@@ -60,40 +60,12 @@ const sandtown = {
   ],
 };
 
-const bazaar = {
-  id: 'bazaar', name: '綠洲市集', desc: '對稱的中央廣場，兩個拱門通往包點', W: 40, H: 34,
-  theme: {
-    sky: 0xffc98a, fog: 0xf3c9a0, ground: 0xd9b27c, sun: 0xffd9a8,
-    walls: [0xe9b48a, 0xd99f77, 0xf2c79f, 0xc98f6a, 0x8fc7c2], crate: 0xa8703a,
-    containers: [0x3f8f8a, 0xc75b4a, 0xd9a13f],
-  },
-  ops: [
-    ['T', 2, 13, 7, 20], ['D', 32, 13, 37, 20],
-    ['carve', 12, 10, 27, 23],
-    ['carve', 14, 2, 25, 7], ['A', 18, 3, 21, 6],
-    ['carve', 14, 26, 25, 31], ['B', 18, 27, 21, 30],
-    ['carve', 8, 15, 11, 18], ['carve', 28, 15, 31, 18],
-    ['carve', 3, 3, 6, 12], ['carve', 3, 3, 13, 5],
-    ['carve', 3, 21, 6, 30], ['carve', 3, 28, 13, 30],
-    ['carve', 33, 3, 36, 12], ['carve', 26, 3, 36, 5],
-    ['carve', 33, 21, 36, 30], ['carve', 26, 28, 36, 30],
-    ['carve', 18, 8, 21, 9], ['roof', 18, 8, 21, 9],
-    ['carve', 18, 24, 21, 25], ['roof', 18, 24, 21, 25],
-    ['#', 18, 15, 21, 18],
-    ['=', 14, 12, 15, 12], ['=', 24, 21, 25, 21], ['=', 14, 21, 15, 21], ['=', 24, 12, 25, 12],
-    ['c', 16, 19], ['c', 23, 14], ['C', 13, 16, 13, 17], ['C', 26, 16, 26, 17],
-    ['C', 16, 4], ['C', 23, 5], ['c', 17, 6], ['c', 22, 3],
-    ['C', 16, 29], ['C', 23, 28], ['c', 22, 30], ['c', 17, 27],
-    ['c', 4, 8], ['c', 5, 25], ['c', 35, 8], ['c', 34, 25], ['c', 9, 4], ['c', 30, 29], ['c', 9, 29], ['c', 30, 4],
-  ],
-};
-
 const depot = {
   id: 'depot', name: '貨運站', desc: '小而快的近戰圖，貨櫃之間到處是轉角', W: 30, H: 24,
   theme: {
-    sky: 0xa9c4d6, fog: 0xbfcfd6, ground: 0x9aa39a, sun: 0xffffff,
-    walls: [0x7f8c8d, 0x8d9a9b, 0x6f7c7d], crate: 0xb58a4a,
-    containers: [0xc0453a, 0x2f7fbf, 0x3f9a5a, 0xd9a13f, 0x7a5cc0],
+    style: 'depot', skyTop: 0x4f86b8, sky: 0xa9c8dc, fog: 0xcfd9dc, ground: 0xa7adab, sun: 0xfff4e0, hemi: [0xe3ecf2, 0x8a8f8a],
+    walls: [0x9aa5a6, 0xa7b1b2, 0x8d999b], low: 0xb9c0bf,
+    containers: [0xc0453a, 0x2f7fbf, 0x3f9a5a, 0xd9a13f, 0x7a5cc0, 0xd97a2f],
   },
   ops: [
     ['carve', 2, 2, 27, 21],
@@ -107,4 +79,4 @@ const depot = {
   ],
 };
 
-export const MAPS = [sandtown, bazaar, depot].map(build);
+export const MAPS = [sandtown, depot].map(build);
